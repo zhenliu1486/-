@@ -133,15 +133,13 @@ function renderHeaderActions() {
   }
 }
 
-/* ---------- 视图：首页（极简：仅字标） ---------- */
+/* ---------- 视图：首页（极简：空间感几何主视觉） ---------- */
 function renderHome() {
   view.innerHTML = `
   <section class="minimal-stage">
-    <div class="stage-mark" id="stage-mark"></div>
+    <img class="stage-art" src="assets/posters/spatial-f22.jpg" alt="F22 几何构成" />
     <div class="stage-name">视觉联盟</div>
   </section>`;
-  const host = document.getElementById("stage-mark");
-  if (host) host.innerHTML = pixelMarkSVG(16, 6, "#1d1c19");
 }
 
 /* ---------- 视图：发现 ---------- */

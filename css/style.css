@@ -95,7 +95,14 @@ input, textarea, select { font-family: inherit; font-size: 15px; }
   align-items: center; justify-content: center;
   gap: 28px; padding: 40px 24px;
 }
-.stage-mark svg { display: block; width: min(320px, 68vw); height: auto; }
+.stage-art {
+  display: block; width: min(560px, 82vw); height: auto;
+  animation: stage-in 0.6s var(--ease);
+}
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
 .stage-name {
   font-size: 15px; font-weight: 500; letter-spacing: 10px;
   color: var(--ink-2); text-indent: 10px;
