@@ -1,326 +1,50 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>光影集 · 摄影作品集</title>
-<meta name="description" content="一份个人摄影作品集，记录自然、空间与光影瞬间。">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
-<style>
-  :root{
-    --bg:#141210; --panel:#1e1b18; --panel-2:#26221e;
-    --ink:#ece5d8; --muted:#a89e8c; --line:#3a342c;
-    --accent:#c89a5f; --accent-2:#e6ce9f;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased;
-  }
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-
-  /* ===== 导航 ===== */
-  header{
-    position:sticky; top:0; z-index:40;
-    background:rgba(20,18,16,.86); backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{
-    max-width:1200px; margin:0 auto; padding:18px 24px;
-    display:flex; align-items:center; justify-content:space-between; gap:16px;
-  }
-  .brand{font-family:"Noto Serif SC",serif; font-weight:900; font-size:20px; letter-spacing:.12em}
-  .brand span{color:var(--accent)}
-  .nav-links{display:flex; gap:26px; font-size:14px; color:var(--muted)}
-  .nav-links a:hover{color:var(--ink)}
-
-  /* ===== 首屏 ===== */
-  .hero{max-width:1200px; margin:0 auto; padding:80px 24px 48px}
-  .hero .eyebrow{font-size:13px; letter-spacing:.3em; color:var(--accent); text-transform:uppercase; margin-bottom:20px}
-  .hero h1{
-    font-family:"Noto Serif SC",serif; font-weight:900;
-    font-size:clamp(38px,6vw,64px); line-height:1.15; letter-spacing:.04em;
-  }
-  .hero h1 em{font-style:normal; color:var(--accent-2)}
-  .hero p{margin-top:22px; max-width:560px; color:var(--muted); font-weight:300}
-  .hero-meta{margin-top:30px; display:flex; flex-wrap:wrap; gap:22px; font-size:13px; color:var(--muted)}
-  .hero-meta span{display:flex; flex-direction:column}
-  .hero-meta b{color:var(--ink); font-weight:500; font-size:15px}
-
-  .feature{max-width:1200px; margin:20px auto 0; padding:0 24px}
-  .feature img{width:100%; height:42vh; object-fit:cover; border-radius:14px; border:1px solid var(--line)}
-
-  /* ===== 筛选 ===== */
-  .work{max-width:1200px; margin:0 auto; padding:64px 24px 24px}
-  .work-head{display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:26px}
-  .work-head h2{font-family:"Noto Serif SC",serif; font-size:28px; font-weight:700; letter-spacing:.06em}
-  .filters{display:flex; flex-wrap:wrap; gap:10px}
-  .filters button{
-    background:transparent; border:1px solid var(--line); color:var(--muted);
-    padding:8px 16px; border-radius:999px; font-size:13px; cursor:pointer;
-    font-family:inherit; transition:all .2s;
-  }
-  .filters button:hover{color:var(--ink); border-color:var(--muted)}
-  .filters button.active{background:var(--accent); border-color:var(--accent); color:#1a140c}
-
-  /* ===== 画廊 ===== */
-  .grid{columns:3; column-gap:18px}
-  .card{
-    break-inside:avoid; margin-bottom:18px; position:relative; overflow:hidden;
-    border-radius:12px; border:1px solid var(--line); background:var(--panel); cursor:pointer;
-  }
-  .card img{width:100%; transition:transform .5s ease}
-  .card:hover img{transform:scale(1.04)}
-  .card .cap{
-    position:absolute; inset:auto 0 0 0; padding:34px 16px 14px;
-    background:linear-gradient(to top,rgba(10,9,8,.82),transparent);
-    display:flex; flex-direction:column; gap:2px; opacity:0; transition:opacity .3s;
-  }
-  .card:hover .cap{opacity:1}
-  .card .cap .cn{font-family:"Noto Serif SC",serif; font-weight:700; font-size:16px}
-  .card .cap .en{font-size:12px; letter-spacing:.14em; color:var(--accent-2)}
-  .card .tag{position:absolute; top:12px; left:12px; font-size:11px; padding:4px 10px; border-radius:999px; background:rgba(20,18,16,.7); color:var(--accent-2); border:1px solid var(--line)}
-  .card.hidden{display:none}
-
-  /* ===== 关于 ===== */
-  .about{max-width:1200px; margin:0 auto; padding:64px 24px}
-  .about-card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:40px; display:grid; grid-template-columns:1fr 1.4fr; gap:36px}
-  .about-card h2{font-family:"Noto Serif SC",serif; font-size:26px; font-weight:700}
-  .about-card p{color:var(--muted); font-weight:300; margin-bottom:14px}
-  .about-stats{display:flex; gap:32px; margin-top:20px}
-  .about-stats div{display:flex; flex-direction:column}
-  .about-stats b{font-family:"Noto Serif SC",serif; font-size:26px; color:var(--accent-2)}
-  .about-stats span{font-size:12px; color:var(--muted)}
-
-  footer{border-top:1px solid var(--line); margin-top:48px}
-  .foot{max-width:1200px; margin:0 auto; padding:26px 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:13px}
-
-  /* ===== 灯箱 ===== */
-  .lightbox{position:fixed; inset:0; z-index:60; background:rgba(8,7,6,.94); display:none; align-items:center; justify-content:center; padding:30px}
-  .lightbox.open{display:flex}
-  .lb-img{max-width:100%; max-height:78vh; border-radius:10px; object-fit:contain}
-  .lb-caption{position:absolute; bottom:26px; left:0; right:0; text-align:center}
-  .lb-caption .cn{font-family:"Noto Serif SC",serif; font-size:20px; font-weight:700}
-  .lb-caption .en{font-size:13px; letter-spacing:.16em; color:var(--accent-2); margin-top:4px}
-  .lb-close,.lb-prev,.lb-next{
-    position:absolute; background:rgba(255,255,255,.08); border:1px solid var(--line); color:var(--ink);
-    width:44px; height:44px; border-radius:50%; cursor:pointer; font-size:18px; display:flex; align-items:center; justify-content:center;
-  }
-  .lb-close{top:22px; right:22px}
-  .lb-prev{left:22px; top:50%; transform:translateY(-50%)}
-  .lb-next{right:22px; top:50%; transform:translateY(-50%)}
-  .lb-close:hover,.lb-prev:hover,.lb-next:hover{background:var(--accent); color:#1a140c}
-
-  /* ===== 响应式 ===== */
-  @media (max-width:960px){.grid{columns:2} .about-card{grid-template-columns:1fr}}
-  @media (max-width:600px){
-    .grid{columns:1}
-    .nav-links{gap:16px}
-    .hero{padding:56px 20px 32px}
-    .about-card{padding:26px}
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F22 · 摄影社区</title>
+  <meta name="description" content="F22 是一个开放的摄影作品分享社区：浏览专题系列，登录后上传你的作品。" />
+  <link rel="preconnect" href="https://miaoda.feishu.cn" />
+  <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-
-<header>
-  <nav class="nav">
-    <a class="brand" href="#top">光影<span>集</span></a>
-    <div class="nav-links">
-      <a href="#work">作品</a>
-      <a href="#about">关于</a>
-    </div>
-  </nav>
-</header>
-
-<section class="hero" id="top">
-  <div class="eyebrow">Photography Portfolio</div>
-  <h1>把走过的光，<br>留在<em>帧</em>里。</h1>
-  <p>一份个人摄影作品集，记录自然林野、城市空间与偶然落下的光影瞬间。画面按主题分类，点击任意照片可放大查看。</p>
-  <div class="hero-meta">
-    <span><b>11</b><span>收录作品</span></span>
-    <span><b>6</b><span>主题分类</span></span>
-    <span><b>2026</b><span>辑录年份</span></span>
-  </div>
-</section>
-
-<div class="feature">
-  <img src="assets/photos/p04.jpg" alt="水光残荷">
-</div>
-
-<section class="work" id="work">
-  <div class="work-head">
-    <h2>作品 · Gallery</h2>
-    <div class="filters" id="filters">
-      <button class="active" data-cat="all">全部</button>
-      <button data-cat="风景">风景</button>
-      <button data-cat="自然">自然</button>
-      <button data-cat="特写">特写</button>
-      <button data-cat="光影">光影</button>
-      <button data-cat="空间">空间</button>
-      <button data-cat="静物">静物</button>
-    </div>
-  </div>
-
-  <div class="grid" id="grid">
-    <figure class="card" data-cat="风景" data-title="暮湖拱桥" data-en="Misty Bridge">
-      <span class="tag">风景</span>
-      <img src="assets/photos/p01.jpg" alt="暮雾湖面三孔拱桥" loading="lazy">
-      <figcaption class="cap"><span class="cn">暮湖拱桥</span><span class="en">MISTY BRIDGE</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="自然" data-title="秋杉林" data-en="Ember Forest">
-      <span class="tag">自然</span>
-      <img src="assets/photos/p02.jpg" alt="橙红色秋杉林仰拍" loading="lazy">
-      <figcaption class="cap"><span class="cn">秋杉林</span><span class="en">EMBER FOREST</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="自然" data-title="林间光束" data-en="Sunlit Grove">
-      <span class="tag">自然</span>
-      <img src="assets/photos/p03.jpg" alt="阳光穿过林间草地" loading="lazy">
-      <figcaption class="cap"><span class="cn">林间光束</span><span class="en">SUNLIT GROVE</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="特写" data-title="水光残荷" data-en="Water Light">
-      <span class="tag">特写</span>
-      <img src="assets/photos/p04.jpg" alt="浅水下残荷断梗与金色反光" loading="lazy">
-      <figcaption class="cap"><span class="cn">水光残荷</span><span class="en">WATER LIGHT</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="风景" data-title="湖畔疏林" data-en="Lake Edge">
-      <span class="tag">风景</span>
-      <img src="assets/photos/p05.jpg" alt="湖畔落叶疏林与小径" loading="lazy">
-      <figcaption class="cap"><span class="cn">湖畔疏林</span><span class="en">LAKE EDGE</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="光影" data-title="墙面树影" data-en="Wall Shadow">
-      <span class="tag">光影</span>
-      <img src="assets/photos/p06.jpg" alt="枝叶影子投在白墙上" loading="lazy">
-      <figcaption class="cap"><span class="cn">墙面树影</span><span class="en">WALL SHADOW</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="特写" data-title="枯枝特写" data-en="Dry Thorn">
-      <span class="tag">特写</span>
-      <img src="assets/photos/p07.jpg" alt="干燥带刺的枯枝与籽簇" loading="lazy">
-      <figcaption class="cap"><span class="cn">枯枝特写</span><span class="en">DRY THORN</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="风景" data-title="乡野小路" data-en="Country Path">
-      <span class="tag">风景</span>
-      <img src="assets/photos/p08.jpg" alt="乡野小屋、土路与稻田" loading="lazy">
-      <figcaption class="cap"><span class="cn">乡野小路</span><span class="en">COUNTRY PATH</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="空间" data-title="中庭悬舟" data-en="Sky Boat">
-      <span class="tag">空间</span>
-      <img src="assets/photos/p09.jpg" alt="博物馆中庭悬舟与鹿雕塑" loading="lazy">
-      <figcaption class="cap"><span class="cn">中庭悬舟</span><span class="en">SKY BOAT</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="空间" data-title="铜色地球仪" data-en="Copper World">
-      <span class="tag">空间</span>
-      <img src="assets/photos/p10.jpg" alt="铜色地球仪雕塑" loading="lazy">
-      <figcaption class="cap"><span class="cn">铜色地球仪</span><span class="en">COPPER WORLD</span></figcaption>
-    </figure>
-
-    <figure class="card" data-cat="静物" data-title="手持书册" data-en="Paper Wave">
-      <span class="tag">静物</span>
-      <img src="assets/photos/p11.jpg" alt="手持书册与室内暖调" loading="lazy">
-      <figcaption class="cap"><span class="cn">手持书册</span><span class="en">PAPER WAVE</span></figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="about-card">
-    <h2>关于</h2>
-    <div>
-      <p>这里是一份持续更新的个人摄影集。镜头大多对准日常里容易被忽略的角落：林野间的一束光、水面上的残荷、建筑中庭里的悬挂装置，以及墙上晃动的枝叶影子。</p>
-      <p>如果你喜欢其中某张作品，欢迎通过主页留下联系方式交流。站点为静态页面，可直接部署到 GitHub Pages。</p>
-      <div class="about-stats">
-        <div><b>11</b><span>收录作品</span></div>
-        <div><b>6</b><span>主题分类</span></div>
-        <div><b>∞</b><span>持续更新</span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/home" aria-label="F22 首页">
+        <span class="brand-mark">f/22</span>
+        <span class="brand-name">F22 摄影社区</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href="#/home" data-nav="home">首页</a>
+        <a href="#/discover" data-nav="discover">发现</a>
+        <a href="#/series" data-nav="series">专题</a>
+      </nav>
+      <div class="header-search">
+        <input id="global-search" type="search" placeholder="搜索作品、标签、作者" autocomplete="off" />
       </div>
+      <div class="header-actions" id="header-actions"></div>
     </div>
-  </div>
-</section>
+  </header>
 
-<footer>
-  <div class="foot">
-    <span>光影集 · Photography Portfolio</span>
-    <span>© 2026 All rights reserved.</span>
-  </div>
-</footer>
+  <main id="view" class="view" aria-live="polite"></main>
 
-<!-- 灯箱 -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
-  <button class="lb-prev" id="lbPrev" aria-label="上一张">‹</button>
-  <img class="lb-img" id="lbImg" src="" alt="">
-  <button class="lb-next" id="lbNext" aria-label="下一张">›</button>
-  <div class="lb-caption">
-    <div class="cn" id="lbTitle"></div>
-    <div class="en" id="lbEn"></div>
-  </div>
-</div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">f/22</p>
+        <p class="footer-note">艺术用于传播与欣赏。作品版权归拍摄者所有。</p>
+      </div>
+      <p class="footer-copy">© 2026 F22 Community</p>
+    </div>
+  </footer>
 
-<script>
-(function(){
-  const grid=document.getElementById('grid');
-  const cards=Array.from(grid.querySelectorAll('.card'));
-  const filters=document.getElementById('filters');
-  let visible=cards.slice();
-  let idx=0;
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
-  // 分类筛选
-  filters.addEventListener('click',e=>{
-    const btn=e.target.closest('button'); if(!btn) return;
-    filters.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-    const cat=btn.dataset.cat;
-    cards.forEach(c=>{
-      const show = cat==='all' || c.dataset.cat===cat;
-      c.classList.toggle('hidden',!show);
-    });
-    visible=cards.filter(c=>!c.classList.contains('hidden'));
-  });
-
-  // 灯箱
-  const lb=document.getElementById('lightbox');
-  const lbImg=document.getElementById('lbImg');
-  const lbTitle=document.getElementById('lbTitle');
-  const lbEn=document.getElementById('lbEn');
-
-  function open(i){
-    idx=i; const c=visible[idx];
-    lbImg.src=c.querySelector('img').src;
-    lbTitle.textContent=c.dataset.title;
-    lbEn.textContent=c.dataset.en;
-    lb.classList.add('open');
-    document.body.style.overflow='hidden';
-  }
-  function close(){lb.classList.remove('open'); document.body.style.overflow='';}
-  function step(d){idx=(idx+d+visible.length)%visible.length; open(idx);}
-
-  grid.addEventListener('click',e=>{
-    const card=e.target.closest('.card'); if(!card) return;
-    open(visible.indexOf(card));
-  });
-  document.getElementById('lbClose').addEventListener('click',close);
-  document.getElementById('lbPrev').addEventListener('click',()=>step(-1));
-  document.getElementById('lbNext').addEventListener('click',()=>step(1));
-  lb.addEventListener('click',e=>{if(e.target===lb) close();});
-  document.addEventListener('keydown',e=>{
-    if(!lb.classList.contains('open')) return;
-    if(e.key==='Escape') close();
-    if(e.key==='ArrowLeft') step(-1);
-    if(e.key==='ArrowRight') step(1);
-  });
-})();
-</script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
