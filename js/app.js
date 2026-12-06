@@ -23,24 +23,10 @@ function emptyHTML(title, sub) {
 }
 
 function postCard(p) {
-  const u = Store.getCurrentUser();
-  const liked = u && p.likes.includes(u.id);
-  const faved = u && p.favorites.includes(u.id);
   return `
-  <article class="card">
-    <div class="card-img" onclick="location.hash='#/post/${p.id}'">
-      <img src="${p.image}" alt="${esc(p.title)}" loading="lazy" />
-      <div class="card-overlay"><span class="ov-author">@${esc(p.authorName)}</span></div>
-    </div>
-    <div class="card-body">
-      <h3>${esc(p.title)}</h3>
-      <div class="card-tags">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-      <div class="card-foot">
-        <span>${esc(p.location || "未标注地点")}</span>
-        <span class="stats"><span>♥ ${p.likes.length}</span><span>★ ${p.favorites.length}</span></span>
-      </div>
-    </div>
-  </article>`;
+  <a class="card" href="#/post/${p.id}">
+    <div class="card-img"><img src="${p.image}" alt="${esc(p.title)}" loading="lazy" /></div>
+  </a>`;
 }
 
 function grid(posts) {
@@ -48,13 +34,11 @@ function grid(posts) {
   return `<div class="work-grid">${posts.map(postCard).join("")}</div>`;
 }
 
-/* ---------- 像素方块字标（参考图2 的方块粗体） ---------- */
-function renderPixelLogo() {
-  const host = document.getElementById("pixel-logo");
-  if (!host) return;
-  const block = 5, gap = 2, gw = 3, gh = 5, adv = gw * block + gap;
-  const F = ["##.", "#.#", "##.", "#..", "#.."];
-  const TWO = [".##", "#..", ".#.", "..#", "###"];
+/* ---------- 像素方块字标（参考图的方块粗体） ---------- */
+function pixelMarkSVG(block, gap, color) {
+  const gw = 5, gh = 7, adv = gw * block + gap;
+  const F = ["#####", "#....", "#....", "####.", "#....", "#....", "#...."];
+  const TWO = [".###.", "#...#", "....#", "...#.", "..#..", ".#...", "#####"];
   const glyphs = [F, TWO, TWO];
   let rects = "";
   glyphs.forEach((g, gi) => {
@@ -65,7 +49,12 @@ function renderPixelLogo() {
     });
   });
   const w = adv * 2 + gw * block;
-  host.innerHTML = `<svg viewBox="0 0 ${w} ${gh * block}" width="34" height="22" fill="#16140f" aria-hidden="true">${rects}</svg>`;
+  return `<svg viewBox="0 0 ${w} ${gh * block}" fill="${color}" aria-hidden="true">${rects}</svg>`;
+}
+
+function renderPixelLogo() {
+  const host = document.getElementById("pixel-logo");
+  if (host) host.innerHTML = pixelMarkSVG(5, 2, "#1d1c19");
 }
 
 /* ---------- 头部操作区 ---------- */
@@ -83,62 +72,15 @@ function renderHeaderActions() {
   }
 }
 
-/* ---------- 视图：首页 ---------- */
+/* ---------- 视图：首页（极简：仅字标） ---------- */
 function renderHome() {
-  const posts = Store.getPosts();
-
-  const tags = CATEGORIES.filter((c) => c.id !== "master").map((c) => {
-    const cover = posts.find((p) => p.category === c.id);
-    return `
-    <a class="tag-card" href="#/category/${c.id}">
-      ${cover ? `<img src="${cover.image}" alt="${esc(c.name)}" loading="lazy" />` : ""}
-      <span class="tag-label">#${c.name}</span>
-    </a>`;
-  }).join("");
-
-  const masters = MASTERS.map((m) => `
-    <div class="card">
-      <div class="card-img" style="background:${m.gradient}"><img src="${m.image}" alt="${esc(m.name)}" loading="lazy" /></div>
-      <div class="card-body">
-        <h3>${m.name}</h3>
-        <p class="meta-line">${m.english}</p>
-      </div>
-    </div>`).join("");
-
   view.innerHTML = `
-  <section class="container section">
-    <div class="hero-banner">
-      <img src="assets/photos/p01.jpg" alt="暮湖拱桥" />
-      <div class="hero-overlay"></div>
-      <div class="hero-caption">
-        <div class="hero-kicker">F22 VISUAL ALLIANCE</div>
-        <h1>F22 视觉联盟</h1>
-        <div class="hero-cta">
-          <a class="btn btn-primary" href="#/discover">浏览发现</a>
-          <button class="btn btn-accent" id="hero-upload">上传作品</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="container section">
-    <div class="section-label">热门标签</div>
-    <div class="tag-row">${tags}</div>
-  </section>
-
-  <section class="container section">
-    <div class="section-head" style="display:flex;justify-content:space-between;align-items:baseline">
-      <h2>发现作品</h2><a class="link-more" href="#/discover">查看全部</a>
-    </div>
-    ${grid(posts.slice(0, 9))}
-  </section>
-
-  <section class="container section">
-    <div class="section-label">大师致敬</div>
-    <div class="work-grid">${masters}</div>
+  <section class="minimal-stage">
+    <div class="stage-mark" id="stage-mark"></div>
+    <div class="stage-name">视觉联盟</div>
   </section>`;
-
-  document.getElementById("hero-upload").onclick = requireLogin(openUploadModal);
+  const host = document.getElementById("stage-mark");
+  if (host) host.innerHTML = pixelMarkSVG(16, 6, "#1d1c19");
 }
 
 /* ---------- 视图：发现 ---------- */
@@ -187,22 +129,15 @@ function renderSeries() {
   const posts = Store.getPosts();
   const tags = CATEGORIES.filter((c) => c.id !== "master").map((c) => {
     const cover = posts.find((p) => p.category === c.id);
-    const count = posts.filter((p) => p.category === c.id).length;
     return `
     <a class="tag-card" href="#/category/${c.id}">
       ${cover ? `<img src="${cover.image}" alt="${esc(c.name)}" loading="lazy" />` : ""}
-      <span class="tag-label">#${c.name}</span>
     </a>`;
   }).join("");
 
   const masters = MASTERS.map((m) => `
     <div class="card">
       <div class="card-img" style="background:${m.gradient}"><img src="${m.image}" alt="${esc(m.name)}" loading="lazy" /></div>
-      <div class="card-body">
-        <h3>${m.name}</h3>
-        <p class="meta-line">${m.english}</p>
-        <p class="card-tags">${m.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</p>
-      </div>
     </div>`).join("");
 
   view.innerHTML = `
