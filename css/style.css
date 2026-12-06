@@ -140,21 +140,12 @@ input, textarea, select { font-family: inherit; font-size: 15px; }
   transform-style: preserve-3d; transition: transform 0.35s var(--ease);
 }
 .stage-art {
-  display: block; width: 100%; height: auto; border-radius: 22px;
-  box-shadow:
-    0 34px 64px rgba(30, 28, 22, 0.16),
-    0 8px 20px rgba(30, 28, 22, 0.08);
+  display: block; width: 100%; height: auto;
   animation: stage-in 0.7s var(--ease) both;
 }
 @keyframes stage-in {
   from { opacity: 0; transform: translateY(18px) scale(0.97); }
   to { opacity: 1; transform: none; }
-}
-.stage-name {
-  position: relative; z-index: 2;
-  font-size: 15px; font-weight: 500; letter-spacing: 10px;
-  color: var(--ink-2); text-indent: 10px;
-  animation: stage-in 0.7s var(--ease) 0.15s both;
 }
 
 /* ============ 热门标签横滑 ============ */

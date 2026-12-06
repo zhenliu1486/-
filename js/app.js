@@ -143,9 +143,8 @@ function renderHome() {
     <div class="stage-plane plane-2"></div>
     <div class="stage-plane plane-3"></div>
     <div class="stage-art-wrap" id="art-wrap">
-      <img class="stage-art" src="assets/posters/spatial-f22.jpg" alt="F22 几何构成" />
+      <img class="stage-art" src="assets/posters/spatial-f22.webp" alt="F22 几何构成" />
     </div>
-    <div class="stage-name">视觉联盟</div>
   </section>`;
   initHeroParallax();
 }
