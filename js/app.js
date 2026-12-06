@@ -34,6 +34,67 @@ function grid(posts) {
   return `<div class="work-grid">${posts.map(postCard).join("")}</div>`;
 }
 
+/* ---------- 滚动渐显 ---------- */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (en.isIntersecting) {
+      en.target.classList.add("revealed");
+      revealObserver.unobserve(en.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+function observeReveals() {
+  const items = view.querySelectorAll(".card-img, .tag-card");
+  items.forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 60}ms`;
+    revealObserver.observe(el);
+  });
+}
+
+/* ---------- 快门闪光（按下快门的呼应） ---------- */
+function shutterFlash() {
+  const f = document.getElementById("shutter-flash");
+  if (!f) return;
+  f.classList.add("on");
+  setTimeout(() => f.classList.remove("on"), 70);
+}
+
+/* ---------- 详情页手势：左右滑切换 / 下滑返回 / 双击点赞 ---------- */
+function bindDetailGestures(p) {
+  const img = document.getElementById("detail-img");
+  if (!img) return;
+  const posts = Store.getPosts();
+  const idx = posts.findIndex((x) => x.id === p.id);
+  const go = (dir) => {
+    const n = posts[(idx + dir + posts.length) % posts.length];
+    if (n) location.hash = `#/post/${n.id}`;
+  };
+
+  let sx = 0, sy = 0;
+  img.addEventListener("touchstart", (e) => {
+    const t = e.touches[0]; sx = t.clientX; sy = t.clientY;
+  }, { passive: true });
+  img.addEventListener("touchend", (e) => {
+    const t = e.changedTouches[0];
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    else if (dy > 60 && Math.abs(dy) > Math.abs(dx)) location.hash = "#/discover";
+  }, { passive: true });
+
+  img.addEventListener("dblclick", () => {
+    requireLogin(() => { Store.toggleLike(p.id, Store.getCurrentUser().id); renderPost(p.id); })();
+  });
+
+  const onKey = (e) => {
+    if (e.key === "ArrowRight") go(1);
+    else if (e.key === "ArrowLeft") go(-1);
+  };
+  if (img._keyCleanup) img._keyCleanup();
+  window.addEventListener("keydown", onKey);
+  img._keyCleanup = () => window.removeEventListener("keydown", onKey);
+}
+
 /* ---------- 像素方块字标（参考图的方块粗体） ---------- */
 function pixelMarkSVG(block, gap, color) {
   const gw = 5, gh = 7, adv = gw * block + gap;
@@ -106,7 +167,6 @@ function renderDiscover() {
 
   view.innerHTML = `
   <section class="container section">
-    <div class="section-head"><div><h2>发现</h2></div></div>
     <div class="filter-bar">
       ${chips}
       <select id="sort-select">
@@ -221,6 +281,7 @@ function renderPost(id) {
     desc.hidden = !desc.hidden;
     hint.style.display = desc.hidden ? "" : "none";
   };
+  bindDetailGestures(p);
 
   document.getElementById("btn-like").onclick = requireLogin(() => {
     Store.toggleLike(p.id, u.id); renderPost(p.id);
@@ -459,21 +520,13 @@ function route() {
   if (name === "discover") renderDiscover();
   else if (name === "series") renderSeries();
   else if (name === "category") renderCategory(parts[1]);
-  else if (name === "post") renderPost(parts[1]);
+  else if (name === "post") { renderPost(parts[1]); shutterFlash(); }
   else if (name === "profile") renderProfile(parts[1]);
   else renderHome();
   renderHeaderActions();
+  observeReveals();
   window.scrollTo(0, 0);
 }
-
-/* 全局搜索 */
-document.getElementById("global-search").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    state.q = e.target.value.trim();
-    state.cat = "all";
-    location.hash = "#/discover";
-  }
-});
 
 /* 移动端底部导航：发布按钮 */
 document.getElementById("bnav-publish").onclick = requireLogin(openUploadModal);
