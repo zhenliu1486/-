@@ -133,14 +133,11 @@ function renderHeaderActions() {
   }
 }
 
-/* ---------- 视图：首页（全屏视频主视觉） ---------- */
+/* ---------- 视图：首页（透明底 F22 标识主视觉） ---------- */
 function renderHome() {
   view.innerHTML = `
-  <section class="video-stage">
-    <video class="home-video" autoplay muted loop playsinline
-      poster="assets/video/home-poster.jpg">
-      <source src="assets/video/home.mp4" type="video/mp4" />
-    </video>
+  <section class="hero-mark">
+    <img class="hero-mark-img" src="assets/posters/f22-mark.webp" alt="F22 视觉联盟" />
   </section>`;
 }
 
