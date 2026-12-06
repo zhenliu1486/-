@@ -173,7 +173,7 @@ input, textarea, select { font-family: inherit; font-size: 15px; }
 
 /* ============ 作品详情 ============ */
 .detail { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 36px; padding: 36px 0; }
-.detail-img { border-radius: var(--radius); overflow: hidden; background: #111; }
+.detail-img { border-radius: var(--radius); overflow: hidden; background: #111; cursor: zoom-in; }
 .detail-img img { width: 100%; }
 .detail-meta h1 { font-family: var(--serif); font-size: 28px; margin-bottom: 12px; }
 .author-row { display: flex; align-items: center; gap: 12px; margin: 16px 0; }

@@ -102,7 +102,6 @@ function renderHome() {
       <div class="card-body">
         <h3>${m.name}</h3>
         <p class="meta-line">${m.english}</p>
-        <p class="meta-desc" style="font-size:13px;margin-top:6px">${m.note}</p>
       </div>
     </div>`).join("");
 
@@ -113,8 +112,7 @@ function renderHome() {
       <div class="hero-overlay"></div>
       <div class="hero-caption">
         <div class="hero-kicker">F22 VISUAL ALLIANCE</div>
-        <h1>把光线，留给同好。</h1>
-        <p>开放的摄影分享社区：按题材浏览专题系列，登录后完善资料、上传作品，互相点赞、收藏与评论。</p>
+        <h1>F22 视觉联盟</h1>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#/discover">浏览发现</a>
           <button class="btn btn-accent" id="hero-upload">上传作品</button>
@@ -136,7 +134,7 @@ function renderHome() {
   </section>
 
   <section class="container section">
-    <div class="section-label">大师致敬 · 经典风格赏析，仅作学习与致敬，不转载原图</div>
+    <div class="section-label">大师致敬</div>
     <div class="work-grid">${masters}</div>
   </section>`;
 
@@ -166,7 +164,7 @@ function renderDiscover() {
 
   view.innerHTML = `
   <section class="container section">
-    <div class="section-head"><div><h2>发现</h2><p class="sub">按题材、标签与作者筛选作品</p></div></div>
+    <div class="section-head"><div><h2>发现</h2></div></div>
     <div class="filter-bar">
       ${chips}
       <select id="sort-select">
@@ -203,18 +201,17 @@ function renderSeries() {
       <div class="card-body">
         <h3>${m.name}</h3>
         <p class="meta-line">${m.english}</p>
-        <p class="meta-desc" style="font-size:13px;margin-top:6px">${m.note}</p>
         <p class="card-tags">${m.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</p>
       </div>
     </div>`).join("");
 
   view.innerHTML = `
   <section class="container section">
-    <div class="section-head"><div><h2>专题系列</h2><p class="sub">六个题材方向，覆盖自然、城市、静物与经典赏析</p></div></div>
+    <div class="section-head"><div><h2>专题系列</h2></div></div>
     <div class="tag-row">${tags}</div>
   </section>
   <section class="container section" id="master">
-    <div class="section-label">大师致敬 · 仅作风格拆解与学习交流</div>
+    <div class="section-label">大师致敬</div>
     <div class="work-grid">${masters}</div>
   </section>`;
 }
@@ -226,7 +223,7 @@ function renderCategory(id) {
   const posts = Store.getPosts().filter((p) => p.category === id);
   view.innerHTML = `
   <section class="container section">
-    <div class="section-head"><div><h2>${cat.name}</h2><p class="sub">${cat.desc}</p></div></div>
+    <div class="section-head"><div><h2>${cat.name}</h2></div></div>
     ${grid(posts)}
   </section>`;
 }
@@ -254,14 +251,15 @@ function renderPost(id) {
   view.innerHTML = `
   <section class="container">
     <div class="detail">
-      <div class="detail-img"><img src="${p.image}" alt="${esc(p.title)}" /></div>
+      <div class="detail-img" id="detail-img" title="点击查看简介"><img src="${p.image}" alt="${esc(p.title)}" /></div>
       <div class="detail-meta">
         <h1>${esc(p.title)}</h1>
         <div class="author-row">
           <div class="avatar" style="background:${author.color || "#8a8277"}">${esc((author.nickname[0] || "A").toUpperCase())}</div>
           <div class="who"><b>${esc(p.authorName)}</b><span>拍摄于 ${esc(p.location || "未标注地点")}</span></div>
         </div>
-        <p class="meta-desc">${esc(p.desc || "这位拍摄者没有留下描述。")}</p>
+        <p class="meta-desc" id="detail-desc" hidden>${esc(p.desc || "这位拍摄者没有留下描述。")}</p>
+        <div class="meta-line" id="desc-hint">点击图片查看简介</div>
         <div class="card-tags">${p.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
         <div class="action-row">
           <button class="btn btn-sm like-btn ${liked ? "on" : ""}" id="btn-like">♥ 点赞 ${p.likes.length}</button>
@@ -281,6 +279,13 @@ function renderPost(id) {
     </div>
     ${related.length ? `<div class="section-head" style="margin-top:20px"><h2>相关推荐</h2></div>${grid(related)}` : ""}
   </section>`;
+
+  document.getElementById("detail-img").onclick = () => {
+    const desc = document.getElementById("detail-desc");
+    const hint = document.getElementById("desc-hint");
+    desc.hidden = !desc.hidden;
+    hint.style.display = desc.hidden ? "" : "none";
+  };
 
   document.getElementById("btn-like").onclick = requireLogin(() => {
     Store.toggleLike(p.id, u.id); renderPost(p.id);
