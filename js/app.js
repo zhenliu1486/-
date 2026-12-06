@@ -133,13 +133,46 @@ function renderHeaderActions() {
   }
 }
 
-/* ---------- 视图：首页（极简：空间感几何主视觉） ---------- */
+/* ---------- 视图：首页（动态纵深主视觉） ---------- */
 function renderHome() {
   view.innerHTML = `
-  <section class="minimal-stage">
-    <img class="stage-art" src="assets/posters/spatial-f22.jpg" alt="F22 几何构成" />
+  <section class="hero-stage" id="hero-stage">
+    <div class="stage-glow"></div>
+    <div class="stage-grid"></div>
+    <div class="stage-plane plane-1"></div>
+    <div class="stage-plane plane-2"></div>
+    <div class="stage-plane plane-3"></div>
+    <div class="stage-art-wrap" id="art-wrap">
+      <img class="stage-art" src="assets/posters/spatial-f22.jpg" alt="F22 几何构成" />
+    </div>
     <div class="stage-name">视觉联盟</div>
   </section>`;
+  initHeroParallax();
+}
+
+/* ---------- 主页指针视差：多层纵深 + 3D 倾斜 ---------- */
+function initHeroParallax() {
+  const stage = document.getElementById("hero-stage");
+  const wrap = document.getElementById("art-wrap");
+  if (!stage || !wrap) return;
+  const planes = [...stage.querySelectorAll(".stage-plane")];
+
+  const onMove = (e) => {
+    const r = stage.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    wrap.style.transform =
+      `rotateY(${x * 7}deg) rotateX(${-y * 7}deg) translate3d(${x * 12}px, ${y * 12}px, 0)`;
+    planes.forEach((p, i) => {
+      p.style.translate = `${x * (i + 1) * 14}px ${y * (i + 1) * 14}px`;
+    });
+  };
+  const onLeave = () => {
+    wrap.style.transform = "";
+    planes.forEach((p) => (p.style.translate = ""));
+  };
+  stage.addEventListener("pointermove", onMove);
+  stage.addEventListener("pointerleave", onLeave);
 }
 
 /* ---------- 视图：发现 ---------- */
