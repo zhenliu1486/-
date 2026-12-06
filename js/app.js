@@ -45,7 +45,27 @@ function postCard(p) {
 
 function grid(posts) {
   if (!posts.length) return emptyHTML("这里还没有作品", "换个筛选条件看看，或成为第一个上传的人。");
-  return `<div class="masonry">${posts.map(postCard).join("")}</div>`;
+  return `<div class="work-grid">${posts.map(postCard).join("")}</div>`;
+}
+
+/* ---------- 像素方块字标（参考图2 的方块粗体） ---------- */
+function renderPixelLogo() {
+  const host = document.getElementById("pixel-logo");
+  if (!host) return;
+  const block = 5, gap = 2, gw = 3, gh = 5, adv = gw * block + gap;
+  const F = ["##.", "#.#", "##.", "#..", "#.."];
+  const TWO = [".##", "#..", ".#.", "..#", "###"];
+  const glyphs = [F, TWO, TWO];
+  let rects = "";
+  glyphs.forEach((g, gi) => {
+    g.forEach((row, y) => {
+      [...row].forEach((c, x) => {
+        if (c === "#") rects += `<rect x="${gi * adv + x * block}" y="${y * block}" width="${block}" height="${block}"/>`;
+      });
+    });
+  });
+  const w = adv * 2 + gw * block;
+  host.innerHTML = `<svg viewBox="0 0 ${w} ${gh * block}" width="34" height="22" fill="#16140f" aria-hidden="true">${rects}</svg>`;
 }
 
 /* ---------- 头部操作区 ---------- */
@@ -66,57 +86,58 @@ function renderHeaderActions() {
 /* ---------- 视图：首页 ---------- */
 function renderHome() {
   const posts = Store.getPosts();
-  const albums = CATEGORIES.map((c) => {
+
+  const tags = CATEGORIES.filter((c) => c.id !== "master").map((c) => {
     const cover = posts.find((p) => p.category === c.id);
-    if (c.id === "master") {
-      return `<a class="album-card master" href="#/series#master">
-        <div class="album-cover" style="background:linear-gradient(135deg,#2b2721,#5c4636)"></div>
-        <div class="album-meta"><h3>${c.name}</h3><p>${c.desc}</p></div>
-      </a>`;
-    }
-    return `<a class="album-card" href="#/category/${c.id}">
-      <div class="album-cover"><img src="${cover ? cover.image : ""}" alt="${esc(c.name)}" loading="lazy" /></div>
-      <div class="album-meta"><h3>${c.name}</h3><p>${c.desc}</p></div>
+    return `
+    <a class="tag-card" href="#/category/${c.id}">
+      ${cover ? `<img src="${cover.image}" alt="${esc(c.name)}" loading="lazy" />` : ""}
+      <span class="tag-label">#${c.name}</span>
     </a>`;
   }).join("");
 
   const masters = MASTERS.map((m) => `
-    <div class="album-card master" style="aspect-ratio:3/3.4">
-      <div class="album-cover" style="background:${m.gradient}"></div>
-      <div class="album-meta">
+    <div class="card">
+      <div class="card-img" style="background:${m.gradient}"></div>
+      <div class="card-body">
         <h3>${m.name}</h3>
-        <p>${m.english}</p>
+        <p class="meta-line">${m.english}</p>
+        <p class="meta-desc" style="font-size:13px;margin-top:6px">${m.note}</p>
       </div>
     </div>`).join("");
 
   view.innerHTML = `
-  <section class="container">
-    <div class="hero">
-      <div>
-        <h1>把光线，<br/>留给<em>同好</em>。</h1>
-        <p>F22 是一个开放的摄影分享社区：按题材浏览专题系列，登录后完善资料、上传你的作品，与其他拍摄者互相点赞、收藏与评论。</p>
+  <section class="container section">
+    <div class="hero-banner">
+      <img src="assets/photos/p01.jpg" alt="暮湖拱桥" />
+      <div class="hero-overlay"></div>
+      <div class="hero-caption">
+        <div class="hero-kicker">F22 VISUAL ALLIANCE</div>
+        <h1>把光线，留给同好。</h1>
+        <p>开放的摄影分享社区：按题材浏览专题系列，登录后完善资料、上传作品，互相点赞、收藏与评论。</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#/discover">浏览发现</a>
           <button class="btn btn-accent" id="hero-upload">上传作品</button>
         </div>
       </div>
-      <div class="hero-photo"><img src="assets/photos/p01.jpg" alt="暮湖拱桥" /></div>
     </div>
   </section>
 
   <section class="container section">
-    <div class="section-head"><div><h2>专题系列</h2><p class="sub">从几何、人文到光影，按题材进入不同的影像世界</p></div></div>
-    <div class="album-grid">${albums}</div>
+    <div class="section-label">热门标签</div>
+    <div class="tag-row">${tags}</div>
   </section>
 
   <section class="container section">
-    <div class="section-head"><div><h2>最新作品</h2><p class="sub">社区里刚发布的拍摄</p></div><a class="link-more" href="#/discover">查看全部</a></div>
-    ${grid(posts.slice(0, 8))}
+    <div class="section-head" style="display:flex;justify-content:space-between;align-items:baseline">
+      <h2>发现作品</h2><a class="link-more" href="#/discover">查看全部</a>
+    </div>
+    ${grid(posts.slice(0, 9))}
   </section>
 
   <section class="container section">
-    <div class="section-head"><div><h2>大师致敬</h2><p class="sub">经典风格赏析，仅作学习与致敬，不转载原图</p></div></div>
-    <div class="album-grid">${masters}</div>
+    <div class="section-label">大师致敬 · 经典风格赏析，仅作学习与致敬，不转载原图</div>
+    <div class="work-grid">${masters}</div>
   </section>`;
 
   document.getElementById("hero-upload").onclick = requireLogin(openUploadModal);
@@ -166,35 +187,35 @@ function renderDiscover() {
 /* ---------- 视图：专题总览 ---------- */
 function renderSeries() {
   const posts = Store.getPosts();
-  const albums = CATEGORIES.map((c) => {
+  const tags = CATEGORIES.filter((c) => c.id !== "master").map((c) => {
     const cover = posts.find((p) => p.category === c.id);
     const count = posts.filter((p) => p.category === c.id).length;
-    if (c.id === "master") {
-      return `<div class="album-card master">
-        <div class="album-cover" style="background:linear-gradient(135deg,#2b2721,#5c4636)"></div>
-        <div class="album-meta"><h3>${c.name}</h3><p>${c.desc} · 赏析占位</p></div>
-      </div>`;
-    }
-    return `<a class="album-card" href="#/category/${c.id}">
-      <div class="album-cover"><img src="${cover ? cover.image : ""}" alt="${esc(c.name)}" loading="lazy" /></div>
-      <div class="album-meta"><h3>${c.name}</h3><p>${c.desc} · ${count} 组作品</p></div>
+    return `
+    <a class="tag-card" href="#/category/${c.id}">
+      ${cover ? `<img src="${cover.image}" alt="${esc(c.name)}" loading="lazy" />` : ""}
+      <span class="tag-label">#${c.name}</span>
     </a>`;
   }).join("");
 
   const masters = MASTERS.map((m) => `
-    <div class="album-card master" style="aspect-ratio:3/3.4">
-      <div class="album-cover" style="background:${m.gradient}"></div>
-      <div class="album-meta"><h3>${m.name}</h3><p>${m.note}</p><p style="margin-top:6px">${m.tags.map(esc).join(" · ")}</p></div>
+    <div class="card">
+      <div class="card-img" style="background:${m.gradient}"></div>
+      <div class="card-body">
+        <h3>${m.name}</h3>
+        <p class="meta-line">${m.english}</p>
+        <p class="meta-desc" style="font-size:13px;margin-top:6px">${m.note}</p>
+        <p class="card-tags">${m.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</p>
+      </div>
     </div>`).join("");
 
   view.innerHTML = `
   <section class="container section">
-    <div class="section-head"><div><h2>专题系列</h2><p class="sub">七个题材方向，覆盖自然、城市、静物与经典赏析</p></div></div>
-    <div class="album-grid">${albums}</div>
+    <div class="section-head"><div><h2>专题系列</h2><p class="sub">六个题材方向，覆盖自然、城市、静物与经典赏析</p></div></div>
+    <div class="tag-row">${tags}</div>
   </section>
   <section class="container section" id="master">
-    <div class="section-head"><div><h2>大师致敬</h2><p class="sub">仅作风格拆解与学习交流</p></div></div>
-    <div class="album-grid">${masters}</div>
+    <div class="section-label">大师致敬 · 仅作风格拆解与学习交流</div>
+    <div class="work-grid">${masters}</div>
   </section>`;
 }
 
@@ -330,7 +351,7 @@ document.addEventListener("click", (e) => {
 function openAuthModal(afterLogin) {
   openModal(`
   <div class="modal-panel">
-    <h2>登录 F22</h2>
+    <h2>登录 F22 视觉联盟</h2>
     <p class="hint">邮箱验证码登录，首次登录将自动注册账号。</p>
     <div class="field"><label>邮箱</label><input id="auth-email" type="email" placeholder="you@example.com" /></div>
     <div class="modal-actions">
@@ -481,11 +502,19 @@ function setActiveNav(name) {
   });
 }
 
+function setActiveBottom(name) {
+  document.querySelectorAll(".bottom-nav a").forEach((a) => {
+    a.classList.toggle("active", a.dataset.bnav === name);
+  });
+}
+
 function route() {
   const hash = location.hash || "#/home";
   const parts = hash.replace("#/", "").split("/");
   const name = parts[0] || "home";
   setActiveNav(name === "category" || name === "post" || name === "profile" ? "discover" : name);
+  const bottomKey = name === "profile" ? "me" : name;
+  setActiveBottom(bottomKey);
 
   if (name === "discover") renderDiscover();
   else if (name === "series") renderSeries();
@@ -506,5 +535,9 @@ document.getElementById("global-search").addEventListener("keydown", (e) => {
   }
 });
 
+/* 移动端底部导航：发布按钮 */
+document.getElementById("bnav-publish").onclick = requireLogin(openUploadModal);
+
+renderPixelLogo();
 window.addEventListener("hashchange", route);
 route();
