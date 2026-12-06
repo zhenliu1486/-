@@ -1,15 +1,15 @@
 /* ============ 基础与设计变量 ============ */
 :root {
-  --paper: #f0ece2;
-  --paper-2: #fbf9f3;
-  --ink: #16140f;
-  --ink-2: #3b372e;
-  --muted: #8c8577;
-  --line: #e2dccb;
-  --accent: #16140f;
-  --accent-soft: #e9e2d0;
-  --brass: #a8842f;
-  --shadow: 0 12px 32px rgba(40, 32, 18, 0.14);
+  --paper: #e9e7e2;
+  --paper-2: #f5f4f1;
+  --ink: #1d1c19;
+  --ink-2: #45423b;
+  --muted: #8b8880;
+  --line: #e1ded6;
+  --accent: #1d1c19;
+  --accent-soft: #e6e4dd;
+  --brass: #6f6a5c;
+  --shadow: 0 10px 26px rgba(30, 28, 22, 0.10);
   --radius: 16px;
   --serif: "Noto Serif SC", "Songti SC", serif;
   --sans: "Noto Sans SC", -apple-system, "PingFang SC", sans-serif;
@@ -35,7 +35,7 @@ input, textarea, select { font-family: inherit; font-size: 15px; }
 /* ============ 头部 ============ */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(240, 236, 226, 0.92);
+  background: rgba(233, 231, 226, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -252,7 +252,7 @@ input, textarea, select { font-family: inherit; font-size: 15px; }
 /* ============ 移动端底部导航 ============ */
 .bottom-nav {
   display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
-  background: var(--ink); color: #f0ece2;
+  background: var(--ink); color: #e9e7e2;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
   grid-template-columns: repeat(5, 1fr); align-items: center;
 }

@@ -98,7 +98,7 @@ function renderHome() {
 
   const masters = MASTERS.map((m) => `
     <div class="card">
-      <div class="card-img" style="background:${m.gradient}"></div>
+      <div class="card-img" style="background:${m.gradient}"><img src="${m.image}" alt="${esc(m.name)}" loading="lazy" /></div>
       <div class="card-body">
         <h3>${m.name}</h3>
         <p class="meta-line">${m.english}</p>
@@ -199,7 +199,7 @@ function renderSeries() {
 
   const masters = MASTERS.map((m) => `
     <div class="card">
-      <div class="card-img" style="background:${m.gradient}"></div>
+      <div class="card-img" style="background:${m.gradient}"><img src="${m.image}" alt="${esc(m.name)}" loading="lazy" /></div>
       <div class="card-body">
         <h3>${m.name}</h3>
         <p class="meta-line">${m.english}</p>

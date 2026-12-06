@@ -112,26 +112,30 @@ const SEED_POSTS = [
   }
 ];
 
-/* ============ 大师致敬（赏析占位，不转载原图） ============ */
+/* ============ 大师致敬（风格氛围配图，仅作学习致敬，不转载原作） ============ */
 const MASTERS = [
   {
     id: "m1", name: "安塞尔·亚当斯", english: "Ansel Adams",
     note: "区域曝光法与大画幅风光的代表，用黑白层次塑造山岳的体积感与静默。",
-    tags: ["黑白风光", "区域曝光"], gradient: "linear-gradient(135deg,#2b2721,#6b6256)"
+    tags: ["黑白风光", "区域曝光"], image: "assets/photos/m1.jpg",
+    gradient: "linear-gradient(135deg,#2b2721,#6b6256)"
   },
   {
     id: "m2", name: "亨利·卡蒂埃-布列松", english: "Henri Cartier-Bresson",
     note: "决定性瞬间的提出者，在街头等待人物、线条与时机在同一画面里重合。",
-    tags: ["街头", "决定性瞬间"], gradient: "linear-gradient(135deg,#3a2f28,#7a5a44)"
+    tags: ["街头", "决定性瞬间"], image: "assets/photos/m2.jpg",
+    gradient: "linear-gradient(135deg,#3a2f28,#7a5a44)"
   },
   {
     id: "m3", name: "爱德华·韦斯顿", english: "Edward Weston",
-    note: "把 peppers、贝壳与岩石拍出雕塑般的形态，关注自然物的内在结构。",
-    tags: ["静物", "形态"], gradient: "linear-gradient(135deg,#22303a,#5f7280)"
+    note: "把甜椒、贝壳与岩石拍出雕塑般的形态，关注自然物的内在结构。",
+    tags: ["静物", "形态"], image: "assets/photos/m3.jpg",
+    gradient: "linear-gradient(135deg,#22303a,#5f7280)"
   },
   {
     id: "m4", name: "薇薇安·迈尔", english: "Vivian Maier",
     note: "保姆身份下的街头旁观者，街景与镜面反射里藏着时代的私密切片。",
-    tags: ["街头", "纪实"], gradient: "linear-gradient(135deg,#33282a,#6e4a4e)"
+    tags: ["街头", "纪实"], image: "assets/photos/m4.jpg",
+    gradient: "linear-gradient(135deg,#33282a,#6e4a4e)"
   }
 ];
